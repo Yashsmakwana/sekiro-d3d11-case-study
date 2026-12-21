@@ -1,6 +1,6 @@
 # Chasing 60 FPS and Zero Crashes on a 2 GB Thin-and-Light
 
-### An Eight-Day, Brutally Honest Direct3D 11 Optimization & Forensic Case Study
+### An Eight-Day, Direct3D 11 Optimization & Forensic Case Study
 
 > **Joint Human + AI Research Study** · **Author:** Yash Makwana (human direction, hardware testing, live gameplay validation, UX review) & AI Engineering Assistants (forensics, C++/HLSL/Python implementation, telemetry tooling, automated testing, technical drafting)
 >
