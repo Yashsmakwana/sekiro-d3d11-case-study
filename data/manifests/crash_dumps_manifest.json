@@ -1,0 +1,664 @@
+{
+  "created_at": "2026-12-19T14:52:14.542444",
+  "dumps": [
+    {
+      "file": "sekiro.exe.10532.dmp",
+      "size_bytes": 53658245,
+      "sha256": "C99442ECACF6E60CB4298457A1974C1925E4154315114DA98F5E53FB531E84ED",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.10532.dmp",
+      "capture_timestamp_local": "2026-12-14T17:48:24.549397",
+      "minidump_header_ts_utc": "2026-12-14T12:18:24+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3467,
+      "memory_bytes": 53394473,
+      "exception_tid": 10836,
+      "exception_code": "0xc0000005",
+      "exception_address": "sekiro.exe+0x1b5d7da",
+      "fault_va": "0xf",
+      "registers": {
+        "rcx": "0xffffffffffffffff",
+        "rdx": "0x7ff42ef7d930",
+        "r8": "0x4",
+        "r12": "0x7ff4395887f0",
+        "rsp": "0x6845f270"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "sekiro.exe+0x1b5d7da",
+        "sekiro.exe+0x395918",
+        "sekiro.exe+0x2fa910",
+        "sekiro.exe+0x2fa0ee",
+        "sekiro.exe+0x2f9eac",
+        "sekiro.exe+0x2faa02",
+        "sekiro.exe+0x2f9a7c",
+        "sekiro.exe+0x1e8219",
+        "sekiro.exe+0x38c9dc",
+        "sekiro.exe+0x38c8f8",
+        "sekiro.exe+0x1a66551",
+        "sekiro.exe+0x23a1c91",
+        "kernel32.dll+0x2dbe7"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffa41f90000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffa405d0000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffa1d4f0000",
+          "size": 389120,
+          "version": "0.0.0.0",
+          "timestamp": 1797247645,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffa1d750000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ff9bdcd0000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.12616.dmp",
+      "size_bytes": 53812486,
+      "sha256": "BF2A5F34FFC66D80E275E1F279543AD179EF7A93CEC6A015FC879A6F3097E3EF",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.12616.dmp",
+      "capture_timestamp_local": "2026-12-14T17:53:16.748407",
+      "minidump_header_ts_utc": "2026-12-14T12:23:16+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3632,
+      "memory_bytes": 53544363,
+      "exception_tid": 12432,
+      "exception_code": "0xc0000005",
+      "exception_address": "sekiro.exe+0x1b5d7da",
+      "fault_va": "0xf",
+      "registers": {
+        "rcx": "0xffffffffffffffff",
+        "rdx": "0x7ff42ef7d930",
+        "r8": "0x4",
+        "r12": "0x7ff43934c8c0",
+        "rsp": "0x6845f270"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "sekiro.exe+0x1b5d7da",
+        "sekiro.exe+0x395918",
+        "sekiro.exe+0x2fa910",
+        "sekiro.exe+0x2fa0ee",
+        "sekiro.exe+0x2f9eac",
+        "sekiro.exe+0x2faa02",
+        "sekiro.exe+0x2f9a7c",
+        "sekiro.exe+0x1e8219",
+        "sekiro.exe+0x38c9dc",
+        "sekiro.exe+0x38c8f8",
+        "sekiro.exe+0x1a66551",
+        "sekiro.exe+0x23a1c91",
+        "kernel32.dll+0x2dbe7"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffa41f90000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffa405d0000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffa0a470000",
+          "size": 389120,
+          "version": "0.0.0.0",
+          "timestamp": 1797247645,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffa24e30000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ff9bdcd0000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.15916.dmp",
+      "size_bytes": 54224331,
+      "sha256": "A177B9438405812B24E7FAE022C5E36CFBC0DA7609D74C458B96E630362D5C27",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.15916.dmp",
+      "capture_timestamp_local": "2026-12-16T18:37:58.807546",
+      "minidump_header_ts_utc": "2026-12-16T13:07:58+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3595,
+      "memory_bytes": 53955089,
+      "exception_tid": 2196,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x14bcfd",
+      "fault_va": "0x82",
+      "registers": {
+        "rcx": "0x47264168",
+        "rdx": "0x0",
+        "r8": "0x2",
+        "r12": "0x7ff439b040d0",
+        "rsp": "0x709af190"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "d3d11.dll+0x14bcfd",
+        "sekiro.exe+0x1b5d805",
+        "dinput8_mod.dll+0x6bc6"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffac0110000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffabe660000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffa689f0000",
+          "size": 471040,
+          "version": "0.0.0.0",
+          "timestamp": 1797317916,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffa689a0000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ffa5e480000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.6392.dmp",
+      "size_bytes": 53853051,
+      "sha256": "98EB9081A10219E1F0B7D8BE088375B11DE48E18C4A2ADFE6ECAB292027E3C8C",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.6392.dmp",
+      "capture_timestamp_local": "2026-12-18T16:33:54.984409",
+      "minidump_header_ts_utc": "2026-12-18T11:03:54+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3624,
+      "memory_bytes": 53594089,
+      "exception_tid": 7092,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x14be30",
+      "fault_va": "0xffffffffffffffff",
+      "registers": {
+        "rcx": "0x807b1360",
+        "rdx": "0x7ffadd1305f0",
+        "r8": "0x7f7fffff7f7fffff",
+        "r12": "0x4c7b23b0",
+        "rsp": "0x5fa9f190"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "d3d11.dll+0x14be30",
+        "sekiro.exe+0x1b5d805",
+        "dinput8_mod.dll+0x7316"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffade8e0000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffadd120000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffabb8f0000",
+          "size": 524288,
+          "version": "0.0.0.0",
+          "timestamp": 1797471145,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffabd3a0000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ffa71e00000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.14976.dmp",
+      "size_bytes": 54080673,
+      "sha256": "FE8DA00AE04F09E02211D352E735CF17D8CAA433670A3EA5D60FF9288A8AB4E0",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.14976.dmp",
+      "capture_timestamp_local": "2026-12-18T17:09:44.214341",
+      "minidump_header_ts_utc": "2026-12-18T11:39:44+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3503,
+      "memory_bytes": 53823647,
+      "exception_tid": 9460,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x14be30",
+      "fault_va": "0x38000080",
+      "registers": {
+        "rcx": "0x80b7add0",
+        "rdx": "0x7ffadd1305f0",
+        "r8": "0x38000000",
+        "r12": "0x4c7bdea0",
+        "rsp": "0x5dc5f190"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "d3d11.dll+0x14be30",
+        "sekiro.exe+0x1b5d805",
+        "dinput8_mod.dll+0x7316"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffade8e0000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffadd120000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffac10e0000",
+          "size": 524288,
+          "version": "0.0.0.0",
+          "timestamp": 1797471145,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffabc140000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ffa6b910000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.388.dmp",
+      "size_bytes": 53564378,
+      "sha256": "FDB6B32D25B725E79EA29D81003F17A20F0875C712ACBD3A9F6470E15BC678F9",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.388.dmp",
+      "capture_timestamp_local": "2026-12-18T18:37:50.419788",
+      "minidump_header_ts_utc": "2026-12-18T13:07:50+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3583,
+      "memory_bytes": 53304782,
+      "exception_tid": 13984,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x7b314",
+      "fault_va": "0x80",
+      "registers": {
+        "rcx": "0x4c95ad10",
+        "rdx": "0x0",
+        "r8": "0x0",
+        "r12": "0x64787170",
+        "rsp": "0x4cceef48"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "d3d11.dll+0x7b314",
+        "d3d11.dll+0x3db98",
+        "d3d11.dll+0x183c79",
+        "d3d11.dll+0x14bd39",
+        "sekiro.exe+0x1b5d805",
+        "dinput8_mod.dll+0x4d76"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffade8e0000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffadd120000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffabc1c0000",
+          "size": 454656,
+          "version": "0.0.0.0",
+          "timestamp": 1797597515,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffabb920000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ffa6bef0000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.6504.dmp",
+      "size_bytes": 53507469,
+      "sha256": "0DF5D60768005CB617DB2DBCBAD61E2D163E747E806B78F604A7D46F11E2221E",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.6504.dmp",
+      "capture_timestamp_local": "2026-12-19T14:39:00.832101",
+      "minidump_header_ts_utc": "2026-12-19T09:09:00+00:00",
+      "minidump_flags_hex": "0x200121",
+      "minidump_flags": [
+        "WithDataSegs",
+        "WithUnloadedModules",
+        "WithProcessThreadData"
+      ],
+      "memory_ranges": 3568,
+      "memory_bytes": 53248113,
+      "exception_tid": 6320,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x7b314",
+      "fault_va": "0xffffffffffffffff",
+      "registers": {
+        "rcx": "0x4c64e730",
+        "rdx": "0x2a00000002001000",
+        "r8": "0x0",
+        "r12": "0x11c596110",
+        "rsp": "0x614adb08"
+      },
+      "pointer_pages_present": {
+        "rcx": false,
+        "rdx": false,
+        "r8": false,
+        "r12": false,
+        "rsp": true
+      },
+      "unwound_stack": [
+        "d3d11.dll+0x7b314",
+        "d3d11.dll+0x3db98",
+        "d3d11.dll+0x183c79",
+        "d3d11.dll+0x14c2c1",
+        "sekiro.exe+0x1b5d3a2",
+        "dinput8_mod.dll+0x7eb6",
+        "sekiro.exe+0x469ffc",
+        "sekiro.exe+0x40b328",
+        "sekiro.exe+0x1dd56e3",
+        "sekiro.exe+0x457809",
+        "sekiro.exe+0x2fa8fd",
+        "sekiro.exe+0x2fa0ee",
+        "sekiro.exe+0x2f9eac",
+        "sekiro.exe+0x2faa02"
+      ],
+      "module_versions": {
+        "sekiro.exe": {
+          "base": "0x140000000",
+          "size": 69857280,
+          "version": "1.6.0.0",
+          "timestamp": 1604575334,
+          "path": "<GAME_DIR>\\sekiro.exe"
+        },
+        "dxgi.dll": {
+          "base": "0x7ffc902c0000",
+          "size": 1224704,
+          "version": "10.0.26100.2222",
+          "timestamp": 4157884848,
+          "path": "C:\\Windows\\System32\\dxgi.dll"
+        },
+        "d3d11.dll": {
+          "base": "0x7ffc8f140000",
+          "size": 2478080,
+          "version": "10.0.26100.2222",
+          "timestamp": 3454970839,
+          "path": "C:\\Windows\\System32\\d3d11.dll"
+        },
+        "dinput8_mod": {
+          "base": "0x7ffc721b0000",
+          "size": 466944,
+          "version": "0.0.0.0",
+          "timestamp": 1797600010,
+          "path": "<GAME_DIR>\\dinput8.dll"
+        },
+        "dinput8_sys": {
+          "base": "0x7ffc709d0000",
+          "size": 307200,
+          "version": "10.0.26100.1591",
+          "timestamp": 1160405699,
+          "path": "C:\\Windows\\System32\\dinput8.dll"
+        },
+        "nvwgf2umx.dll": {
+          "base": "0x7ffc1e010000",
+          "size": 87711744,
+          "version": "32.0.15.9608",
+          "timestamp": 1774991076,
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nvdm.inf_amd64_bcac2c68a641fa75\\nvwgf2umx.dll"
+        }
+      },
+      "analysis_status": "analyzed_read_only_phase_2_4"
+    },
+    {
+      "file": "sekiro.exe.1900.dmp",
+      "size_bytes": 53475543,
+      "sha256": "923690E2EE1B053E9A649D0895173D538F1C392E8693EC36862C426C77FCC15B",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.1900.dmp",
+      "capture_timestamp_local": "2026-12-21T15:57:23",
+      "build_context": "Phase 3 (commit 39ba758, 925,162 B, mods/ stashed, useModOverrideDirectory=0, 18 ImmCtx + 18 DefCtx guards active)",
+      "exception_tid": 9336,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x7b314",
+      "fault_va": "0x80",
+      "registers": {
+        "rax": "0x7ff4379c58d0",
+        "rcx": "0x5cbda440",
+        "rdx": "0x0",
+        "r8": "0x0",
+        "r12": "0x7bb9d30",
+        "rsp": "0x6161ef48"
+      },
+      "pointer_pages_present": {
+        "rsp": true,
+        "heap_pages": false
+      },
+      "key_stack_frames": [
+        "d3d11.dll+0x7b314",
+        "d3d11.dll+0x3db98",
+        "d3d11.dll+0x183c79",
+        "d3d11.dll+0x14bd39",
+        "sekiro.exe+0x1b5d805",
+        "dinput8.dll+0x96a4 (Context[Def] guard)",
+        "sekiro.exe+0x1b5d3b2"
+      ],
+      "analysis_status": "analyzed_read_only_dec21_publication",
+      "significance": "Disproves mods/ gameparam as sole cause of d3d11.dll+0x7b314 and proves DefCtx shape validation alone cannot stop a canonical/aligned outer pointer whose internal [rax+0xa0] field is NULL (RDX=0x0 -> read 0x80)."
+    }
+  ],
+  "updated_at": "2026-12-21T19:12:00+05:30",
+  "note": "All 8 Windows Error Reporting minidumps are preserved locally; raw .dmp files are excluded from GitHub for privacy."
+}

@@ -1,0 +1,31 @@
+# Build & compiled artifacts
+*.dll
+*.exe
+*.o
+*.obj
+*.pdb
+*.lib
+*.exp
+obj/
+staging/
+staging_*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Strictly excluded: copyrighted game files, dumps, saves, private configs
+*.dmp
+*.mdmp
+*.bdt
+*.bhd
+*.dcx
+*.parambnd
+*.sl2
+*.dxbc
+shader_cache/
+mods/
+save_backup*/
+telemetry_logs/
+*.tmp
+.DS_Store
+Thumbs.db

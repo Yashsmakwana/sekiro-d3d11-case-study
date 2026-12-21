@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you reference this engineering case study, telemetry tooling, or D3D11 upscaler source, please cite it as below."
+type: software
+title: "Chasing 60 FPS and Zero Crashes on a 2 GB Thin-and-Light: An Honest Direct3D 11 Optimization & Forensic Case Study"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - family-names: "Makwana"
+    given-names: "Yash"
+abstract: >-
+  An eight-day (December 14-21, 2026) human-and-AI systems engineering case study
+  optimizing and forensically debugging Sekiro: Shadows Die Twice (Direct3D 11) on
+  a Dell Inspiron 14 7420 2-in-1 (i7-1255U, MX550 2 GB, Iris Xe MUXless Optimus).
+  Includes a custom DX11 spatial upscaler v2 (0 MiB intermediate RT Fast1Pass,
+  0.013-0.029 ms median frame cost), a non-elevated DXGI LUID + PDH telemetry
+  daemon with an automatic commit-runaway watchdog, deterministic MinGW-w64 builds,
+  analysis of 8 Windows minidumps, a critical DeferredContext discovery, dead ends,
+  and an explicit account of what remains unsolved.
+keywords:
+  - direct3d11
+  - dxgi
+  - windows-internals
+  - minidump-forensics
+  - spatial-upscaling
+  - frame-pacing
+  - telemetry
+  - thermal-throttling
+  - human-ai-collaboration
+  - postmortem
+preferred-citation:
+  type: report
+  title: "Chasing 60 FPS and Zero Crashes on a 2 GB Thin-and-Light: An Honest Direct3D 11 Case Study (Human + AI Collaboration)"
+  authors:
+    - family-names: "Makwana"
+      given-names: "Yash"
+  year: 2026
+  month: 12
+  notes: "Jointly researched, executed, and authored by Yash Makwana (human) and AI engineering assistants (forensics, code, telemetry, drafting)."

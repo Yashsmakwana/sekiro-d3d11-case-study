@@ -1,0 +1,61 @@
+{
+  "target_executable": {
+    "name": "sekiro.exe",
+    "version": "1.6.0.0",
+    "size_bytes": 67799112,
+    "sha256": "CB7BC9612136BF9C207D5F884AB930F5B4FC0D538EF30CEBFC80936EBA302BFD"
+  },
+  "system_d3d11_dll": {
+    "version": "10.0.26100.2222",
+    "size_bytes": 2497256
+  },
+  "builds": [
+    {
+      "id": "v2_lost",
+      "size_bytes": 884495,
+      "sha256": null,
+      "status": "NOT RECOVERED \u2014 documented honestly as missing historical artifact",
+      "notes": "Achieved 92.1% >= 59 FPS across 9.4 min on Dec 18; ended in d3d11.dll+0x7b314."
+    },
+    {
+      "id": "v2_1_archived",
+      "size_bytes": 893533,
+      "sha256": "E5BB47EC03DA410D81EFC95DB189E9A22B3F0DD577F8C4BC6D4C7DA6F0587D1D",
+      "status": "archived",
+      "notes": "18-slot ImmCtx guard (missed DefCtx); crashed at d3d11.dll+0x7b314 (Dec 19 14:38:53) and +15 GB commit runaway (Dec 19 16:50:02)."
+    },
+    {
+      "id": "exp_b_minimal_proxy",
+      "size_bytes": 50758,
+      "sha256": "8A1127C4C1AAF30F6389466AA25450CC8B74025B858CCED3B212CB35DB649F5A",
+      "status": "control_experiment_only",
+      "notes": "960x540 windowed resolution table patch only; 0 hooks, 0 upscaler, 0 mods; 15.5 min, 0 crashes."
+    },
+    {
+      "id": "phase2_1_staging",
+      "git_commit": "0092075",
+      "size_bytes": 911612,
+      "sha256": "32EE58B8A8B811DE092945F9D12F0A41DD2C9A9F74BDF2247ABBC2B0C476BA72",
+      "deterministic_dual_build_match": true,
+      "notes": "Overwrite-oldest ring, RollingTailWindow, daemon/launch UUID split. Never deployed to gameplay."
+    },
+    {
+      "id": "phase3_safety_hardened",
+      "git_commit": "39ba758",
+      "size_bytes": 925162,
+      "sha256": "9ABC5BA1E8C201541BD114B8EC563FDCD731C2BAE4AB7D9B3A0CFAA6DBDD90FE",
+      "deterministic_dual_build_match": true,
+      "pe_metadata": {
+        "time_date_stamp": 0,
+        "image_base": "0x243500000",
+        "dll_characteristics": "0x160",
+        "reloc_rva": "0x6a000",
+        "reloc_size": "0x488",
+        "export": "DirectInput8Create",
+        "non_system_static_imports": []
+      },
+      "compiler": "MinGW-W64 GCC 16.1.0 (x86_64-ucrt-posix-seh, Brecht Sanders r3)",
+      "notes": "Adds 18-slot DefCtx guards, TLS gTlsInInternalFsr, lock-free RtlVirtualUnwind CrashFilter, ModLoader bounds/write-mask, nth_element stats (29.9 us). Live-validated Dec 20 (10.5 min) & Dec 21 (41.3 min); 1900.dmp still crashed at d3d11.dll+0x7b314 (RDX=0x0)."
+    }
+  ]
+}
