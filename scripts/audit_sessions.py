@@ -52,6 +52,24 @@ def main():
     with open(DATA / "sanitized" / "dec21_perf_2s.csv", encoding="utf-8") as f:
         r21 = [ln for ln in f if ln.strip() and not ln.startswith("#")]
     assert len(r21) - 1 == d21["rows_total"], "Dec 21 CSV row mismatch"
+
+    if "dec28_run" in summary:
+        d28 = summary["dec28_run"]
+        print("\n=== DEC 28 LIVE ADDENDUM (guarded daemon, no mods, PID 7444) ===")
+        print(
+            f"  {d28['duration_min']} min, n={d28['active_rows']} active | "
+            f">=59%={d28['ge59_pct']}% | p50={d28['fps_p50']} | mean={d28['fps_mean']} | "
+            f"VRAM max={d28['vram_max_mb']} MB | catches={d28['total_interceptions']} "
+            f"(setter={d28['setter_sanitized']} ctx={d28['ctx_blocked']} veh={d28['veh_l1']}/{d28['veh_l2']}) | "
+            f"spike={d28['sekiro_priv_pre_spike_mb']}->{d28['sekiro_priv_spike_mb']} MB"
+        )
+        with open(DATA / "sanitized" / "dec28_perf_2s.csv", encoding="utf-8") as f:
+            r28 = [ln for ln in f if ln.strip() and not ln.startswith("#")]
+        assert len(r28) - 1 == 1017, f"Dec 28 perf CSV row mismatch: {len(r28)-1}"
+        with open(DATA / "sanitized" / "dec28_commit_spike_window.csv", encoding="utf-8") as f:
+            s28 = [ln for ln in f if ln.strip()]
+        assert len(s28) - 1 == 25, f"Dec 28 spike CSV row mismatch: {len(s28)-1}"
+
     print("\nAUDIT_OK: manifests and CSVs are internally consistent.")
     return 0
 

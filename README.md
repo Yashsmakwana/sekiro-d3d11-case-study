@@ -4,7 +4,7 @@
 
 > **Joint Human + AI Research Study** · **Author:** Yash Makwana (human direction, hardware testing, live gameplay validation, UX review) & AI Engineering Assistants (forensics, C++/HLSL/Python implementation, telemetry tooling, automated testing, technical drafting)
 >
-> **Window:** December 14–21, 2026 · **Target:** *Sekiro: Shadows Die Twice* (`v1.6.0.0`, Direct3D 11) · **Hardware:** Dell Inspiron 14 7420 2-in-1 (i7-1255U, MX550 2 GB, Iris Xe MUXless Optimus, 16 GB RAM, Windows 11 26100) · **License:** [MIT](LICENSE)
+> **Window:** December 14–21, 2026 *(+ [Dec 28 live addendum](docs/09-dec28-addendum.md))* · **Target:** *Sekiro: Shadows Die Twice* (`v1.6.0.0`, Direct3D 11) · **Hardware:** Dell Inspiron 14 7420 2-in-1 (i7-1255U, MX550 2 GB, Iris Xe MUXless Optimus, 16 GB RAM, Windows 11 26100) · **License:** [MIT](LICENSE)
 
 [![Study Type: Human + AI](https://img.shields.io/badge/collaboration-human%20%2B%20AI-0f766e)](#human--ai-collaboration)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -41,7 +41,8 @@ We spent eight days trying to make a demanding Direct3D 11 action game run at a 
 | Telemetry daemon CPU pinning & overhead | `BelowNormal` (`16384`) on `CPU 11` (`0x800`); `nth_element` **`29.9 µs`** | Live OS check, `tests/test_telemetry_v2.cpp` (27/27), `.py` (19/19) | **Verified** |
 | Deterministic DLL build | Identical dual builds: `925,162 B`, `9ABC5BA1…DD90FE` | `src/dll/build_dll.ps1`, `data/manifests/binary_hashes.json` | **Verified** |
 | Eliminating `d3d11.dll+0x7b314` completely | Crashed again on Dec 21 (`sekiro.exe.1900.dmp`, `RDX=0x0`) | `data/manifests/crash_dumps_manifest.json` (8 dumps) | **Not solved** |
-| Root cause of Dec 19 `+15 GB` commit runaway | Stopped recurring after removing `mods/` + hardening, but **not isolated** | `data/sanitized/dec19_commit_runaway_window.csv` | **Mitigated (watchdog), unproven** |
+| Root cause of Dec 19 `+15 GB` commit runaway | **Recurred Dec 28 without `mods/`** (`8,691 → 16,192 MB` in ≤ 2 s); daemon fired but hit `AccessDenied` on elevated game (fixed in [`e30c6e5`](docs/09-dec28-addendum.md)) | `data/sanitized/dec19_commit_runaway_window.csv`, `data/sanitized/dec28_commit_spike_window.csv` | **Open (guard patched)** |
+| `--commit-guard` kill authority | Startup `PROCESS_TERMINATE` probe, `10 s` snapshot dedupe, `err_type`/`winerror` logging; **requires non-elevated game** | `src/telemetry/sekiro_telemetry_daemon_v2.py` (`DA83702A…E335B5`) | **Patched & unit-tested** |
 | `16 W` GPU cap + Defender exclusion | Scripts written; no 60-min telemetry log captured with cap active | `docs/07-methodology-and-limits.md` | **Unverified** |
 
 ![Figure 2 — Peak VRAM ceiling and Dec 19 commit runaway](figures/fig02-vram-and-commit.svg)
@@ -57,6 +58,8 @@ Fifteen seconds before launching the final logged run, *Sekiro* crashed on our *
 3. **15 seconds later (`15:57:38`),** the game relaunched (`PID 19160`), survived **`102,325`** `setter[5]` sanitizations and **`11,382`** `Context[Def]` misaligned SRV blocks (`0x7FF43821D73C`), held `p50 = 59.94 FPS` across **41.3 minutes**, and exited cleanly at `60.00 FPS`.
 
 That pair of events — a crash at `15:57:23` followed by 41.3 minutes of survival at `15:57:38` — sums up the real lesson of this repository: **defensive pointer-shape guards buy survivability, not correctness.** To truly fix the fault, you have to trace object creation and lifetime, not guess at addresses.
+
+> **Dec 28 Live Addendum:** A 34.1-minute guarded run with `mods/` still disabled (`PID 7444`) triggered **all 4 defense layers live (`58,483` catches, `0` crashes)**, proved float `1.0f` (`0x3F800000`) bypasses `IsValidUserViewPtr`, averaged `33.8% ≥ 59 FPS` (`81.3%` in 5–10m vs. `1.3%` in 15–20m), reproduced a **`+7,501.5 MB` commit spike without `mods/`**, and exposed an **`AccessDenied`** flaw in our non-elevated watchdog against an elevated game launcher — now patched. Full details: [09 — December 28 Live Addendum](docs/09-dec28-addendum.md).
 
 ![Figure 3 — Dec 21 41.3-minute Phase 3 live run](figures/fig03-dec21-frame-timeline.svg)
 
@@ -86,6 +89,7 @@ That pair of events — a crash at `15:57:23` followed by 41.3 minutes of surviv
 | [06 — Dead Ends & Failures](docs/06-dead-ends-and-failures.md) | Everything that broke, regressed, blanked the screen, wasted 4,000 XP, or was silently wrong |
 | [07 — Methodology, Ethics & Limits](docs/07-methodology-and-limits.md) | Epistemic rules, human + AI workflow, privacy exclusions, and open questions |
 | [08 — Reproducibility Guide](docs/08-reproducibility.md) | Exact toolchain, commands to audit data, regenerate all 5 SVGs, run tests, and build deterministically |
+| [09 — Dec 28 Live Addendum](docs/09-dec28-addendum.md) | 4-layer `58,483` live catches, `0x3F800000` bypass, `33.8%` FPS breakdown, commit spike without `mods/`, and `AccessDenied` watchdog fix |
 
 ---
 
@@ -111,7 +115,7 @@ sekiro-d3d11-case-study/
 ├── CITATION.cff              # GitHub citation metadata (author: Yash Makwana)
 ├── LICENSE                   # MIT (MinHook remains BSD 2-Clause; zero game assets)
 ├── CONTRIBUTING.md           # Guidelines for critiques, audits, and reproductions
-├── docs/                     # 8 focused, plain-English technical chapters
+├── docs/                     # 9 focused, plain-English technical chapters
 ├── figures/                  # 5 deterministic vector SVGs generated from data/
 ├── data/                     # Sanitized CSVs & SHA256 manifests (0 PII, 0 .dmp)
 ├── src/

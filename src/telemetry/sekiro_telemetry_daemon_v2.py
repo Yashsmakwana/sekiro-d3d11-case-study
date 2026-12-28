@@ -35,6 +35,20 @@ k32.SetPriorityClass.argtypes = [wt.HANDLE, wt.DWORD]
 k32.SetPriorityClass.restype = wt.BOOL
 k32.SetProcessAffinityMask.argtypes = [wt.HANDLE, ctypes.c_size_t]
 k32.SetProcessAffinityMask.restype = wt.BOOL
+k32.OpenProcess.argtypes = [wt.DWORD, wt.BOOL, wt.DWORD]
+k32.OpenProcess.restype = wt.HANDLE
+k32.CloseHandle.argtypes = [wt.HANDLE]
+k32.CloseHandle.restype = wt.BOOL
+
+def can_terminate_pid(pid):
+    """Return (can_kill: bool, winerror: int) by testing OpenProcess(PROCESS_TERMINATE)."""
+    if not pid or pid <= 0:
+        return (False, 0)
+    h = k32.OpenProcess(0x0001, False, int(pid))  # PROCESS_TERMINATE
+    if h:
+        k32.CloseHandle(h)
+        return (True, 0)
+    return (False, int(ctypes.get_last_error()))
 
 _PIN_STATUS = {'prio_ok': False, 'prio_err': 0, 'aff_ok': False, 'aff_err': 0, 'aff_mask': 0}
 try:
@@ -851,6 +865,8 @@ def main():
     sekiro_start_epoch = None
     last_dip_diag_ts = 0.0
     last_mem_warn_ts = 0.0
+    last_guard_snap_ts = 0.0
+    last_guard_pid = 0
     next_deadline = time.monotonic()
     last_snaps = {}
     reported_session = False
@@ -894,7 +910,10 @@ def main():
                     prev_ctx_sw = None
                     prev_proc_ts = None
                     bg_tracker.prime(now_mono, collect_bg_cpu_totals())
-                    log_event(log_path, f'Sekiro started (PID={proc.pid}, daemon_session_id={session_id}, scheme={get_power_scheme()})')
+                    can_kill, kill_err = can_terminate_pid(proc.pid)
+                    log_event(log_path, f'Sekiro started (PID={proc.pid}, daemon_session_id={session_id}, scheme={get_power_scheme()}, guard_can_terminate={can_kill}, guard_err={kill_err})')
+                    if args.commit_guard and not can_kill:
+                        log_event(log_path, f'COMMIT_GUARD_WARNING pid={proc.pid} lacks PROCESS_TERMINATE (winerror={kill_err}): likely elevated sekiro.exe vs non-elevated daemon. Guard can DETECT & snapshot, but CANNOT kill.')
                 try:
                     s_cpu = round(proc.cpu_percent(None) / max(1, psutil.cpu_count()), 1)
                     mi = proc.memory_info()
@@ -974,17 +993,25 @@ def main():
                 runaway_combo = (commit_limit > 0 and (commit_used / commit_limit) >= 0.95 and ram_avail <= 512.0 and s_priv_mb >= 9500.0)
                 if runaway_hard or runaway_combo:
                     reason = f'priv={s_priv_mb:.1f}MB>={args.max_sekiro_priv_mb:.0f}MB' if runaway_hard else f'combo commit={commit_used:.0f}/{commit_limit:.0f}MB ram_avail={ram_avail:.1f}MB priv={s_priv_mb:.1f}MB'
-                    log_event(log_path, f'RUNAWAY_GUARD_KILL pid={s_pid} reason={reason} last_seq={g("seq_id")} san={g("setter_sanitized")} ctx_blk={g("ctx_blocked")} top_commit_mb={top_mem_consumers()}')
-                    snapshot_session_files(log_path)
+                    should_snap = (s_pid != last_guard_pid) or ((now_mono - last_guard_snap_ts) >= 10.0)
+                    if should_snap:
+                        last_guard_pid = s_pid
+                        last_guard_snap_ts = now_mono
+                        log_event(log_path, f'RUNAWAY_GUARD_KILL pid={s_pid} reason={reason} last_seq={g("seq_id")} san={g("setter_sanitized")} ctx_blk={g("ctx_blocked")} top_commit_mb={top_mem_consumers()}')
+                        snapshot_session_files(log_path)
                     try:
-                        proc.terminate()
-                        try:
-                            proc.wait(timeout=2.0)
-                        except psutil.TimeoutExpired:
-                            proc.kill()
-                        log_event(log_path, f'RUNAWAY_GUARD_KILL completed pid={s_pid}')
+                        if not proc.is_running():
+                            log_event(log_path, f'RUNAWAY_GUARD_KILL skipped: pid={s_pid} already exited')
+                        else:
+                            proc.terminate()
+                            try:
+                                proc.wait(timeout=2.0)
+                            except psutil.TimeoutExpired:
+                                proc.kill()
+                            log_event(log_path, f'RUNAWAY_GUARD_KILL completed pid={s_pid}')
                     except Exception as ke:
-                        log_event(log_path, f'RUNAWAY_GUARD_KILL err={ke}')
+                        werr = getattr(ke, 'winerror', None)
+                        log_event(log_path, f'RUNAWAY_GUARD_KILL err_type={type(ke).__name__} winerror={werr} err={ke}')
 
             if commit_limit > 0 and (commit_used / commit_limit) >= 0.88 and (now_mono - last_mem_warn_ts) >= 30.0:
                 last_mem_warn_ts = now_mono
@@ -1020,7 +1047,7 @@ def main():
                 clk_mhz, mclk_mhz, pstate, th_str, plan,
                 g('qpc_rel_s'), g('qpc_discont_cnt', 0), g('frames'), g('avg_fps'), g('avg_ms'), g('p99_ms'), g('p99_valid', 0),
                 g('one_pct_low_fps'), g('low1_valid', 0), g('point1_pct_low_fps'), g('low01_valid', 0), g('max_ms'),
-                g('setter_sanitized', state['sanitized']), g('ctx_blocked', 0), g('veh_l1', state['veh']), g('veh_l2', 0),
+                g('setter_sanitized', state['sanitized'] if s_pid > 0 else 0), g('ctx_blocked', 0), g('veh_l1', state['veh'] if s_pid > 0 else 0), g('veh_l2', 0),
                 g('ring_overflow_cnt', 0), g('tail_evicted_cnt', 0), g('hitch_dropped_cnt', 0), g('seq_overflow_cnt', 0),
                 commit_used, commit_limit, np_pool,
                 s_io_mbs, s_cs_s, disk_mbs, disk_lat, disk_busy,
