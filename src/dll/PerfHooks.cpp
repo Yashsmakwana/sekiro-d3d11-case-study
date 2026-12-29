@@ -4,6 +4,7 @@
 #include "ModEngineLog.h"
 #include "ModLoader.h"
 #include "TelemetryCore.h"
+#include "VehL2Pattern.h"
 #include "MinHook/include/MinHook.h"
 #include <d3d11.h>
 #include <dxgi1_2.h>
@@ -813,79 +814,36 @@ static LONG CALLBACK D3D11ViewCrashVEH(PEXCEPTION_POINTERS ep)
 	}
 
 	// Layer 2: d3d11.dll CContext::*SetShaderResources / UAV validation (Loop 1) & bind (Loop 2)
-	if (gD3D11Base && rip >= gD3D11Base + 16 && rip + 12 <= gD3D11End)
+	VehL2Match m2;
+	if (MatchD3D11VehL2(code, rip, gD3D11Base, gD3D11End, m2))
 	{
-		static const unsigned char movRaxR8[7] = { 0x49, 0x8B, 0x80, 0x80, 0x00, 0x00, 0x00 };
-		static const unsigned char movRsiR8[7] = { 0x49, 0x8B, 0xB0, 0x80, 0x00, 0x00, 0x00 };
-		static const unsigned char movR13R14[7] = { 0x4D, 0x8B, 0xAE, 0x80, 0x00, 0x00, 0x00 };
-
-		// 2a: Loop 1 short jz: test r8,r8 (4D 85 C0); je +disp8 (74 disp8); mov rax,[r8+0x80]
-		if (code[-5] == 0x4D && code[-4] == 0x85 && code[-3] == 0xC0 && code[-2] == 0x74 &&
-			memcmp(code, movRaxR8, sizeof(movRaxR8)) == 0)
+		int hit = gD3D11VehCount.fetch_add(1) + 1;
+		if (hit <= 25)
 		{
-			signed char disp = (signed char)code[-1];
-			if (disp >= 0x10 && rip + (DWORD64)disp + 4 <= gD3D11End)
+			if (m2.kind == VehL2Kind::Loop1ShortR8 || m2.kind == VehL2Kind::Loop1ShortRdx)
 			{
-				int hit = gD3D11VehCount.fetch_add(1) + 1;
-				if (hit <= 25)
-				{
-					MELog(L"[CrashFix] VEH skipped Loop1 corrupt ID3D11View inside d3d11.dll at %p (r8=0x%llX, disp=0x%02X, hit#%d)",
-						(void*)rip, (unsigned long long)ep->ContextRecord->R8, (unsigned)(unsigned char)disp, hit);
-				}
-				ep->ContextRecord->Rip = rip + (DWORD64)disp;
-				return EXCEPTION_CONTINUE_EXECUTION;
+				bool isRdx = (m2.kind == VehL2Kind::Loop1ShortRdx);
+				unsigned long long badReg = isRdx
+					? (unsigned long long)ep->ContextRecord->Rdx
+					: (unsigned long long)ep->ContextRecord->R8;
+				MELog(L"[CrashFix] VEH skipped Loop1 corrupt ID3D11View inside d3d11.dll at %p (%s=0x%llX, disp=0x%02X, hit#%d)",
+					(void*)rip, isRdx ? L"rdx" : L"r8", badReg, m2.disp, hit);
+			}
+			else if (m2.kind == VehL2Kind::Loop2Inline)
+			{
+				MELog(L"[CrashFix] VEH skipped inline Loop2 corrupt ID3D11View inside d3d11.dll at %p (disp=0x%X, hit#%d)",
+					(void*)rip, m2.disp, hit);
+			}
+			else
+			{
+				MELog(L"[CrashFix] VEH recovered cold %s corrupt ID3D11View inside d3d11.dll at %p -> %p (r8=0x%llX, hit#%d)",
+					(m2.kind == VehL2Kind::ColdLoop1R8) ? L"Loop1" : L"Loop2",
+					(void*)rip, (void*)m2.nextRip,
+					(unsigned long long)ep->ContextRecord->R8, hit);
 			}
 		}
-
-		// 2b: Inline Loop 2 near jz: test r8,r8 / test r14,r14; je +disp32 (0F 84 rel32); mov rsi,[r8+0x80] / mov r13,[r14+0x80]
-		bool isInlineSrv = (code[-9] == 0x4D && code[-8] == 0x85 && code[-7] == 0xC0 && code[-6] == 0x0F && code[-5] == 0x84 &&
-			memcmp(code, movRsiR8, sizeof(movRsiR8)) == 0);
-		bool isInlineUav = (code[-9] == 0x4D && code[-8] == 0x85 && code[-7] == 0xF6 && code[-6] == 0x0F && code[-5] == 0x84 &&
-			memcmp(code, movR13R14, sizeof(movR13R14)) == 0);
-		if (isInlineSrv || isInlineUav)
-		{
-			INT32 disp32 = 0;
-			memcpy(&disp32, code - 4, 4);
-			if (disp32 >= 0x10 && disp32 < 0x1000 && rip + (DWORD64)disp32 + 4 <= gD3D11End)
-			{
-				int hit = gD3D11VehCount.fetch_add(1) + 1;
-				if (hit <= 25)
-				{
-					MELog(L"[CrashFix] VEH skipped inline Loop2 corrupt ID3D11View inside d3d11.dll at %p (disp=0x%X, hit#%d)",
-						(void*)rip, (unsigned)disp32, hit);
-				}
-				ep->ContextRecord->Rip = rip + (DWORD64)disp32;
-				return EXCEPTION_CONTINUE_EXECUTION;
-			}
-		}
-
-		// 2c: Cold Loop 2 bind target (e.g. d3d11+0x14be30): mov rsi,[r8+0x80] reached via test r8,r8; jne rel32
-		if (memcmp(code, movRsiR8, sizeof(movRsiR8)) == 0)
-		{
-			DWORD64 maxBack = (rip > gD3D11Base + 16) ? (rip - (gD3D11Base + 16)) : 0;
-			if (maxBack > 320) maxBack = 320;
-			for (DWORD64 d = 12; d <= maxBack; d++)
-			{
-				const unsigned char* p = code - d;
-				if (p[0] == 0x4D && p[1] == 0x85 && p[2] == 0xC0 && p[3] == 0x0F && p[4] == 0x85)
-				{
-					INT32 rel32 = 0;
-					memcpy(&rel32, p + 5, 4);
-					if ((INT64)(d - 9) == (INT64)rel32)
-					{
-						DWORD64 nullPath = (DWORD64)(p + 9);
-						int hit = gD3D11VehCount.fetch_add(1) + 1;
-						if (hit <= 25)
-						{
-							MELog(L"[CrashFix] VEH recovered Loop2 corrupt ID3D11View inside d3d11.dll at %p -> %p (r8=0x%llX, hit#%d)",
-								(void*)rip, (void*)nullPath, (unsigned long long)ep->ContextRecord->R8, hit);
-						}
-						ep->ContextRecord->Rip = nullPath;
-						return EXCEPTION_CONTINUE_EXECUTION;
-					}
-				}
-			}
-		}
+		ep->ContextRecord->Rip = m2.nextRip;
+		return EXCEPTION_CONTINUE_EXECUTION;
 	}
 	return EXCEPTION_CONTINUE_SEARCH;
 }

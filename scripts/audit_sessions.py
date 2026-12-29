@@ -70,6 +70,23 @@ def main():
             s28 = [ln for ln in f if ln.strip()]
         assert len(s28) - 1 == 25, f"Dec 28 spike CSV row mismatch: {len(s28)-1}"
 
+    if "dec29_run" in summary:
+        d29 = summary["dec29_run"]
+        print("\n=== DEC 29 LIVE ADDENDUM (guarded daemon, no mods, PID 13008) ===")
+        print(
+            f"  {d29['duration_min']} min, n={d29['active_rows']} active | "
+            f">=59%={d29['ge59_pct']}% | p50={d29['fps_p50']} | mean={d29['fps_mean']} | "
+            f"VRAM p50/max={d29['vram_p50_mb']}/{d29['vram_max_mb']} MB | "
+            f"setter={d29['setter_sanitized']} veh={d29['veh_l1']}/{d29['veh_l2']} | "
+            f"dump=sekiro.exe.13008.dmp (0x14c28b)"
+        )
+        with open(DATA / "sanitized" / "dec29_perf_2s.csv", encoding="utf-8") as f:
+            r29 = [ln for ln in f if ln.strip() and not ln.startswith("#")]
+        assert len(r29) - 1 == d29["perf_stream_rows"], f"Dec 29 perf CSV row mismatch: {len(r29)-1}"
+        with open(DATA / "sanitized" / "dec29_crash_window.csv", encoding="utf-8") as f:
+            s29 = [ln for ln in f if ln.strip()]
+        assert len(s29) - 1 == 25, f"Dec 29 crash CSV row mismatch: {len(s29)-1}"
+
     print("\nAUDIT_OK: manifests and CSVs are internally consistent.")
     return 0
 

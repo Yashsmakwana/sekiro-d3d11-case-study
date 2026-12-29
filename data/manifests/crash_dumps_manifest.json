@@ -657,8 +657,68 @@
       ],
       "analysis_status": "analyzed_read_only_dec21_publication",
       "significance": "Disproves mods/ gameparam as sole cause of d3d11.dll+0x7b314 and proves DefCtx shape validation alone cannot stop a canonical/aligned outer pointer whose internal [rax+0xa0] field is NULL (RDX=0x0 -> read 0x80)."
+    },
+    {
+      "file": "sekiro.exe.13008.dmp",
+      "size_bytes": 53465046,
+      "sha256": "FE97E3EC75FE1EBA0AA8C9FCD7F35737C2857D77000009809F517E9BF1FAC6BA",
+      "original_path": "<LOCALAPPDATA>\\CrashDumps\\sekiro.exe.13008.dmp",
+      "capture_timestamp_local": "2026-12-29T15:28:33",
+      "build_context": "Phase 3 (commit 39ba758, 925,162 B, daemon patch e30c6e5, mods/ stashed, useModOverrideDirectory=0, 18 ImmCtx + 18 DefCtx guards active)",
+      "minidump_flags_hex": "0x200121",
+      "memory_ranges": 3560,
+      "memory_bytes": 53205473,
+      "exception_tid": 4512,
+      "exception_code": "0xc0000005",
+      "exception_address": "d3d11.dll+0x14c28b",
+      "fault_va": "0x8010000a0",
+      "registers": {
+        "rcx": "0x5c759e98",
+        "rdx": "0x801000020",
+        "r8": "0x1",
+        "r9": "0x63d8de10",
+        "r12": "0x7ff43911f9f0",
+        "r13": "0x20",
+        "r14": "0x3",
+        "r15": "0x63d8de10",
+        "rsp": "0x63d8dd50"
+      },
+      "pointer_pages_present": {
+        "rdx": false,
+        "r9_ppViews": true,
+        "rsp": true
+      },
+      "ppViews_sample_at_r9": [
+        "0x801000020",
+        "0x0",
+        "0x5c884be8",
+        "0x186b88f68"
+      ],
+      "unwound_stack": [
+        "d3d11.dll+0x14c28b",
+        "sekiro.exe+0x1b5d3a2",
+        "dinput8.dll+0x8346 (hkViewSetter<4>)",
+        "sekiro.exe+0x469ffc",
+        "sekiro.exe+0x40b328",
+        "sekiro.exe+0x1dd56e3",
+        "sekiro.exe+0x457809",
+        "sekiro.exe+0x2fa8fd",
+        "sekiro.exe+0x2fa0ee",
+        "sekiro.exe+0x2f9eac",
+        "sekiro.exe+0x2faa02",
+        "sekiro.exe+0x2f9a7c",
+        "sekiro.exe+0x1e8219",
+        "sekiro.exe+0x38c9dc",
+        "sekiro.exe+0x38c8f8",
+        "sekiro.exe+0x1a66551",
+        "sekiro.exe+0x23a1c91",
+        "kernel32.dll+0x2dbe7",
+        "ntdll.dll+0xdfbec"
+      ],
+      "analysis_status": "analyzed_read_only_dec29_addendum",
+      "significance": "New d3d11.dll fault offset in DefCtx SRV[0] (0x14c230) Loop1: garbage view ptr 0x801000020 passed IsValidUserViewPtr (canonical, 8-byte aligned) and bypassed VEH L2 because SRV[0] Loop1 encodes test rdx,rdx; je +0x48; mov r9,[rdx+0x80] instead of r8/rax."
     }
   ],
-  "updated_at": "2026-12-21T19:12:00+05:30",
-  "note": "All 8 Windows Error Reporting minidumps are preserved locally; raw .dmp files are excluded from GitHub for privacy."
+  "updated_at": "2026-12-29T15:40:00+05:30",
+  "note": "All 9 Windows Error Reporting minidumps are preserved locally; raw .dmp files are excluded from GitHub for privacy."
 }

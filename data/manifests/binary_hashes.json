@@ -55,7 +55,25 @@
         "non_system_static_imports": []
       },
       "compiler": "MinGW-W64 GCC 16.1.0 (x86_64-ucrt-posix-seh, Brecht Sanders r3)",
-      "notes": "Adds 18-slot DefCtx guards, TLS gTlsInInternalFsr, lock-free RtlVirtualUnwind CrashFilter, ModLoader bounds/write-mask, nth_element stats (29.9 us). Live-validated Dec 20 (10.5 min) & Dec 21 (41.3 min); 1900.dmp still crashed at d3d11.dll+0x7b314 (RDX=0x0)."
+      "notes": "Adds 18-slot DefCtx guards, TLS gTlsInInternalFsr, lock-free RtlVirtualUnwind CrashFilter, ModLoader bounds/write-mask, nth_element stats (29.9 us). Live-validated Dec 20 (10.5 min), Dec 21 (41.3 min), Dec 28 (34.1 + 32.8 min), Dec 29 (43.6 min); 1900.dmp (0x7b314) and 13008.dmp (0x14c28b) still crashed."
+    },
+    {
+      "id": "phase3_1_veh_l2_all6",
+      "git_commit": "023fdb4",
+      "size_bytes": 925728,
+      "sha256": "FC9B5D4054BB0658156AD6784688928594ACF814A72B41CFD374E5889B271A7D",
+      "deterministic_dual_build_match": true,
+      "pe_metadata": {
+        "time_date_stamp": 0,
+        "image_base": "0x243500000",
+        "dll_characteristics": "0x160",
+        "reloc_rva": "0x6a000",
+        "reloc_size": "0x484",
+        "export": "DirectInput8Create",
+        "non_system_static_imports": []
+      },
+      "compiler": "MinGW-W64 GCC 16.1.0 (x86_64-ucrt-posix-seh, Brecht Sanders r3)",
+      "notes": "Extracts VehL2Pattern.h covering all 6 DefCtx *SetShaderResources Loop1/Loop2 sites (adds rdx/r9 0x14c28b, cold Loop1 rax/r8 in SRV[3]/SRV[4] with maxBack=512). 17/17 live d3d11.dll pattern tests + full native regression pass. Awaiting long-duration live gameplay validation."
     }
   ]
 }

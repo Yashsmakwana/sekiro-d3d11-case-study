@@ -16,6 +16,7 @@ All 8 dumps are standard Windows Error Reporting minidumps (`MDMP`, `flags = 0x2
 | 6 | `sekiro.exe.388.dmp` (`Dec 18 18:37`) | `d3d11.dll+0x7b314` | `0x80` | `RDX = 0x0` | `DefCtx` unhooked; `v2` (`884,495 B`, lost) |
 | 7 | `sekiro.exe.6504.dmp` (`Dec 19 14:39`) | `d3d11.dll+0x7b314` | `0xffffffffffffffff` | `RDX = 0x2a00000002001000` | `DefCtx` unhooked; `v2.1` (`ImmCtx` hooked only) |
 | **8** | **`sekiro.exe.1900.dmp` (`Dec 21 15:57`)** | **`d3d11.dll+0x7b314`** | **`0x80`** | **`RDX = 0x0`** | **Phase 3: `DefCtx` hooked, `mods/` removed** |
+| **9** | **`sekiro.exe.13008.dmp` (`Dec 29 15:28`)** | **`d3d11.dll+0x14c28b`** | **`0x8010000a0`** | **`RDX = 0x801000020`** | **Phase 3 + `mods/` off; `DefCtx SRV[0]` Loop 1 `rdx`/`r9` missed `VEH L2` ([10 — Dec 29](10-dec29-addendum.md))** |
 
 ## The Biggest Breakthrough: All 18 `v2.1` Context Guards Were Dead Code
 
