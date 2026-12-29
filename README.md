@@ -72,9 +72,9 @@ That pair of events — a crash at `15:57:23` followed by 41.3 minutes of surviv
 
 ---
 
-## Crash Taxonomy (All 8 Initial Minidumps, Dec 14–21)
+## Crash Taxonomy (All 9 Minidumps, Dec 14–29)
 
-*(Dump #9 — `sekiro.exe.13008.dmp`, Dec 29, `d3d11.dll+0x14c28b` — is documented in [10 — Dec 29 Addendum](docs/10-dec29-addendum.md) and `data/manifests/crash_dumps_manifest.json`.)*
+*(Includes dump #9 — `sekiro.exe.13008.dmp`, Dec 29, `d3d11.dll+0x14c28b`; details in [10 — Dec 29 Addendum](docs/10-dec29-addendum.md).)*
 
 ![Figure 5 — Cross-dump taxonomy of all 8 minidumps](figures/fig05-crash-taxonomy.svg)
 

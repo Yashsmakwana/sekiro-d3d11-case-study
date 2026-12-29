@@ -360,10 +360,11 @@ def make_fig04_architecture():
 
 def make_fig05_crash_taxonomy(manifest):
     dumps = manifest["dumps"]
-    w, h = 1040, 128 + len(dumps) * 40
-    out = [svg_open(w, h, "Taxonomy of all 8 sekiro.exe minidumps from Dec 14 to Dec 21")]
-    out.append(f'<text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 5 — Cross-Dump Taxonomy: All 8 Windows Minidumps (Dec 14 – Dec 21, 2026)</text>')
-    out.append(f'<text x="28" y="54" font-size="12" fill="#475569">Every dump is 50.8–51.7 MiB with RSP present and heap pages absent. Shape validation catches malformed pointers — not stale/null internal fields.</text>')
+    n_dumps = len(dumps)
+    w, h = 1040, 128 + n_dumps * 40
+    out = [svg_open(w, h, f"Taxonomy of all {n_dumps} sekiro.exe minidumps from Dec 14 to Dec 29")]
+    out.append(f'<text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 5 — Cross-Dump Taxonomy: All {n_dumps} Windows Minidumps (Dec 14 – Dec 29, 2026)</text>')
+    out.append(f'<text x="28" y="54" font-size="12" fill="#475569">Every dump is 50.8–51.7 MiB with RSP present and heap pages absent. Shape validation catches malformed pointers — not aligned garbage or null internal fields.</text>')
 
     cols = [(28, "Dump / Date"), (180, "Fault Site"), (335, "Fault VA"), (465, "Bad Register"), (635, "Outer Ptr?"), (745, "Context / Build")]
     out.append(f'<rect x="20" y="70" width="{w-40}" height="28" rx="4" fill="#f1f5f9"/>')
@@ -374,11 +375,12 @@ def make_fig05_crash_taxonomy(manifest):
         "sekiro.exe.10532.dmp": ("Bad shape (RCX=-1)", "setter[5], early DLL", "#fee2e2", "#991b1b"),
         "sekiro.exe.12616.dmp": ("Bad shape (RCX=-1)", "setter[5], early DLL", "#fee2e2", "#991b1b"),
         "sekiro.exe.15916.dmp": ("Bad shape (R8=0x2)", "DefCtx (unhooked), v1", "#fee2e2", "#991b1b"),
-        "sekiro.exe.6392.dmp":  ("Bad shape (FLT_MAX)", "DefCtx (unhooked), v1", "#fee2e2", "#991b1b"),
-        "sekiro.exe.14976.dmp": ("Bad shape (0x38000000)", "DefCtx (unhooked), 96% commit", "#fee2e2", "#991b1b"),
+        "sekiro.exe.6392.dmp":  ("FLT_MAX bit pattern", "DefCtx (unhooked), v1", "#fee2e2", "#991b1b"),
+        "sekiro.exe.14976.dmp": ("Bad ptr (0x38000000)", "DefCtx (unhooked), 96% commit", "#fee2e2", "#991b1b"),
         "sekiro.exe.388.dmp":   ("Inner NULL (RDX=0)", "DefCtx (unhooked), v2", "#fef3c7", "#92400e"),
         "sekiro.exe.6504.dmp":  ("Inner corrupt ptr", "DefCtx (unhooked), v2.1", "#fef3c7", "#92400e"),
         "sekiro.exe.1900.dmp":  ("Inner NULL (RDX=0)", "DefCtx HOOKED, no mods, P3", "#ede9fe", "#5b21b6"),
+        "sekiro.exe.13008.dmp": ("Aligned bad ptr", "SRV[0] Loop1, no mods, P3", "#ede9fe", "#5b21b6"),
     }
 
     for i, d in enumerate(dumps):
@@ -388,7 +390,7 @@ def make_fig05_crash_taxonomy(manifest):
         site = d["exception_address"]
         fva = d["fault_va"]
         regs = d["registers"]
-        bad_reg = f"RCX={regs['rcx']}" if "1b5d7da" in site else (f"RDX={regs['rdx']}" if "7b314" in site else f"R8={regs['r8']}")
+        bad_reg = f"RCX={regs['rcx']}" if "1b5d7da" in site else (f"RDX={regs['rdx']}" if ("7b314" in site or "14c28b" in site) else f"R8={regs['r8']}")
         badge_txt, ctx_txt, bg, fg = notes.get(fn, ("Unknown", "", "#f1f5f9", "#334155"))
         if i % 2 == 1:
             out.append(f'<rect x="20" y="{y - 4}" width="{w-40}" height="38" fill="#f8fafc"/>')
@@ -397,9 +399,9 @@ def make_fig05_crash_taxonomy(manifest):
         out.append(f'<text x="180" y="{y + 19}" font-size="10.8" font-family="{MONO}" fill="#1e293b">{esc(site)}</text>')
         out.append(f'<text x="335" y="{y + 19}" font-size="10.5" font-family="{MONO}" fill="#dc2626">{esc(fva)}</text>')
         out.append(f'<text x="465" y="{y + 19}" font-size="10" font-family="{MONO}" fill="#334155">{esc(bad_reg)}</text>')
-        out.append(f'<rect x="630" y="{y + 4}" width="108" height="22" rx="11" fill="{bg}"/>')
-        out.append(f'<text x="684" y="{y + 19}" font-size="9.2" font-weight="600" fill="{fg}" text-anchor="middle">{esc(badge_txt[:18])}</text>')
-        out.append(f'<text x="746" y="{y + 19}" font-size="10.5" fill="#334155">{esc(ctx_txt)}</text>')
+        out.append(f'<rect x="626" y="{y + 4}" width="114" height="22" rx="11" fill="{bg}"/>')
+        out.append(f'<text x="683" y="{y + 19}" font-size="9.0" font-weight="600" fill="{fg}" text-anchor="middle">{esc(badge_txt)}</text>')
+        out.append(f'<text x="748" y="{y + 19}" font-size="10.5" fill="#334155">{esc(ctx_txt)}</text>')
 
     out.append(svg_close())
     (FIG / "fig05-crash-taxonomy.svg").write_text("".join(out), encoding="utf-8")
